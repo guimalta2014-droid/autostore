@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "admin-panel",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5501"],
+      "port": 5501
+    },
+    {
+      "name": "autostore-app-web",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd app && npx expo start --web --port 8081"],
+      "port": 8081
+    },
+    {
+      "name": "pdv",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5502"],
+      "port": 5502
+    },
+    {
+      "name": "sistema",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5503"],
+      "port": 5503
+    }
+  ]
+}

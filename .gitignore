@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Database
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+
+# Expo
+app/.expo/
+app/dist/
+app/web-build/
+
+# Build outputs
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# GitHub CLI portable install (não faz parte do projeto)
+gh-cli/
+
+# Claude Code runtime state
+.claude/scheduled_tasks.lock

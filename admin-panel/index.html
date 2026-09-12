@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoStore — Painel Administrativo</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --primary: #1d6f42;
+    --primary-dark: #145530;
+    --text: #1c1c1c;
+    --muted: #6b7280;
+    --border: #e2e5e9;
+    --danger: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  #logoutBtn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  nav {
+    display: flex;
+    gap: 4px;
+    background: white;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav button {
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+  }
+  nav button.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+  main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .card h2 { margin-top: 0; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .low-stock { color: var(--danger); font-weight: 600; }
+  form.inline { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  input, select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  button.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button.primary:hover { background: var(--primary-dark); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .stat .value { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .stat .label { font-size: 12px; color: var(--muted); }
+  #loginScreen {
+    display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column; gap: 12px;
+  }
+  #loginScreen input { width: 260px; }
+  #loginError { color: var(--danger); font-size: 13px; }
+  .hidden { display: none !important; }
+  .badge { padding: 2px 8px; border-radius: 20px; font-size: 12px; }
+  .badge.ok { background: #e5f5ea; color: var(--primary); }
+  .badge.warn { background: #fdecea; color: var(--danger); }
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <h1>AutoStore — Painel Administrativo</h1>
+  <input id="loginEmail" placeholder="E-mail" value="admin@autostore.com" />
+  <input id="loginSenha" type="password" placeholder="Senha" value="123456" />
+  <button class="primary" onclick="login()">Entrar</button>
+  <div id="loginError"></div>
+</div>
+
+<div id="appScreen" class="hidden">
+  <header>
+    <h1>AutoStore</h1>
+    <div>
+      <span id="userLabel"></span>
+      <button id="logoutBtn" onclick="logout()">Sair</button>
+    </div>
+  </header>
+  <nav>
+    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="produtos">Produtos</button>
+    <button class="tab-btn" data-tab="fornecedores">Fornecedores</button>
+    <button class="tab-btn" data-tab="funcionarios">Funcionários</button>
+    <button class="tab-btn" data-tab="vendas">Vendas</button>
+  </nav>
+  <main>
+    <section id="tab-dashboard"></section>
+    <section id="tab-produtos" class="hidden"></section>
+    <section id="tab-fornecedores" class="hidden"></section>
+    <section id="tab-funcionarios" class="hidden"></section>
+    <section id="tab-vendas" class="hidden"></section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
